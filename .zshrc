@@ -18,9 +18,8 @@ setopt PROMPT_SUBST             # substitution dans PS1 (utile pour starship & h
 setopt NO_BEEP                  # pas de bip à la moindre erreur
 setopt NOTIFY                   # status des jobs background dès qu'ils finissent
 
-# WORDCHARS : retire `/` pour que Ctrl-W s'arrête aux séparateurs de chemin
-# (ex: `xxx/yyy` → supprime juste `yyy` puis `/`). Default zsh inclut `/`.
-WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
+# WORDCHARS vide : Ctrl-W et Alt-Backspace s'arrêtent à chaque séparateur.
+WORDCHARS=''
 
 # ── History ──
 HISTFILE="${XDG_STATE_HOME:-$HOME/.local/state}/zsh/history"
@@ -42,7 +41,7 @@ setopt HIST_FIND_NO_DUPS      # search dans l'historique : pas de doublons
 
 autoload -Uz compinit && compinit
 
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
+zstyle ':completion:*' matcher-list '' 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'
 zstyle ':completion:*' menu select               # menu navigable aux flèches
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 zstyle ':completion:*:descriptions' format '[%d]'
@@ -93,12 +92,17 @@ alias vi='nvim'
 alias vim='nvim'
 alias z='zellij'
 alias t='tmux'
+# Conteneur de dev sur le NAS : nouvelle session tmux à chaque appel.
+alias dev='ssh -t -J nas cyril@10.42.110.10 tmux new'
 
 #───────────────────────────────────────────────────────────────────────────
 # 5. KEYBINDINGS
 #───────────────────────────────────────────────────────────────────────────
 
 bindkey -e                                    # emacs mode (par défaut)
+
+# fzf et bindkey -e réécrivent Ctrl-R après l'initialisation d'Atuin.
+command -v atuin >/dev/null && bindkey '^R' atuin-search
 
 #───────────────────────────────────────────────────────────────────────────
 # 6. HOOKS (titre de tab, curseur)
@@ -141,7 +145,10 @@ unset _p
 [[ -f "${HOME}/.zshrc.local" ]] && source "${HOME}/.zshrc.local"
 
 # kimi-code
-export PATH="/Users/cyril/.kimi-code/bin:$PATH"
+export PATH="$HOME/.kimi-code/bin:$PATH"
 
 # JDK 25
 export PATH="/opt/homebrew/opt/openjdk@25/bin:$PATH"
+
+# Force les liens OSC 8 dans les terminaux non reconnus par Claude Code.
+export FORCE_HYPERLINK=1

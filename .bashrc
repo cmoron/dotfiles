@@ -44,6 +44,7 @@ alias rg="rg --hidden"
 alias fd="fd -HI"
 alias vim="nvim"
 alias vi="nvim"
+alias t='tmux'
 
 # FZF shell integration (Arch / Debian / macOS Brew)
 for _fzf_dir in /usr/share/fzf /usr/share/doc/fzf/examples /opt/homebrew/opt/fzf/shell; do
