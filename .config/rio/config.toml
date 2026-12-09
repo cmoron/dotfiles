@@ -9,6 +9,10 @@ theme = "gruvbox-dark"
 # 'left' seulement : l'Option DROITE garde l'AltGr AZERTY ([ ] { } | \ ~ …).
 option-as-alt = "left"
 
+# TERM générique : `xterm-rio` n'existe pas dans le terminfo des serveurs
+# distants (caractères doublés en SSH). Clé RACINE aussi.
+env-vars = ["TERM=xterm-256color"]
+
 # Forcer bash dans Rio (macOS détecte mal le shell au lancement GUI).
 # Reste scoped à Rio : ne touche pas au shell de login global.
 # [shell]
