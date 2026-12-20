@@ -103,7 +103,10 @@ alias z='zellij'
 alias t='tmux'
 # Conteneur de dev sur le NAS : nouvelle session tmux vierge a chaque appel
 # (basculer vers une autre avec prefix + s).
-alias dev='ssh -t -J nas cyril@10.42.110.10 tmux new'
+# dev et dev-nas : ancienne devbox du NAS, jusqu'au 29/12. dev-hz : devbox de hz, la cible.
+alias dev='ssh -t devbox-nas tmux new'
+alias dev-hz='ssh -t devbox tmux new'
+alias dev-nas='ssh -t devbox-nas tmux new'
 
 #───────────────────────────────────────────────────────────────────────────
 # 5. KEYBINDINGS
